@@ -1,11 +1,6 @@
-
 "use strict";
 
 document.addEventListener("DOMContentLoaded", function () {
-
-  // =====================================
-  // LIVE COUNTDOWN TO DECEMBER 25
-  // =====================================
 
   const daysEl = document.getElementById("days");
   const hoursEl = document.getElementById("hours");
@@ -13,125 +8,113 @@ document.addEventListener("DOMContentLoaded", function () {
   const secondsEl = document.getElementById("seconds");
   const messageEl = document.getElementById("countdown-message");
 
-  if (daysEl && hoursEl && minutesEl && secondsEl) {
+  // Teenon buttons ko pakar lo
+  const letterButton = document.getElementById("open-letter");
+  const giftButton = document.getElementById("gift-button");
+  const wishButton = document.getElementById("wish-button");
 
-    function updateCountdown() {
-      const now = new Date();
+  // FIXED DATE - 25 Dec 2026, raat 12 baje
+const target = new Date(2026, 11, 25, 0, 0, 0, 0);  // Shuru me hi sab buttons LOCK kar do
+  function lockAll(){
+    if(letterButton){
+      letterButton.disabled = true;
+      letterButton.textContent = "🔒 Locked - 25 Dec tak wait karo";
+    }
+    if(giftButton){
+      giftButton.disabled = true;
+      giftButton.textContent = "🔒 Locked";
+    }
+    if(wishButton){
+      wishButton.disabled = true;
+      wishButton.textContent = "🔒 Locked";
+    }
+  }
 
-      // Find the next December 25 at midnight
-      let year = now.getFullYear();
-      let target = new Date(year, 11, 25, 0, 0, 0, 0);
+  // Jab time aa jaye to sab UNLOCK kar do
+  function unlockAll(){
+    if(letterButton){
+      letterButton.disabled = false;
+      letterButton.textContent = "Open Letter 💌";
+    }
+    if(giftButton){
+      giftButton.disabled = false;
+      giftButton.textContent = "Open Gift 🎁";
+    }
+    if(wishButton){
+      wishButton.disabled = false;
+      wishButton.textContent = "Send Wish ✨";
+    }
+    if(messageEl){
+      messageEl.textContent = "🎉 It's 25 December! Happy Birthday Aliza! 💖";
+    }
+  }
 
-      if (now >= target) {
-        year++;
-        target = new Date(year, 11, 25, 0, 0, 0, 0);
-      }
+  function updateCountdown() {
+    const now = new Date();
+    const remainingMs = target.getTime() - now.getTime();
 
-      const remainingMs = target.getTime() - now.getTime();
-      const totalSeconds = Math.max(0, Math.floor(remainingMs / 1000));
-
+    // AGAR ABHI BHI TIME BAAKI HAI - LOCKED RAKHO
+    if (remainingMs > 0) {
+      const totalSeconds = Math.floor(remainingMs / 1000);
       const days = Math.floor(totalSeconds / 86400);
       const hours = Math.floor((totalSeconds % 86400) / 3600);
       const minutes = Math.floor((totalSeconds % 3600) / 60);
       const seconds = totalSeconds % 60;
 
-      // Update all four values on every tick
-      daysEl.textContent = String(days);
-      hoursEl.textContent = String(hours).padStart(2, "0");
-      minutesEl.textContent = String(minutes).padStart(2, "0");
-      secondsEl.textContent = String(seconds).padStart(2, "0");
+      if(daysEl) daysEl.textContent = String(days);
+      if(hoursEl) hoursEl.textContent = String(hours).padStart(2, "0");
+      if(minutesEl) minutesEl.textContent = String(minutes).padStart(2, "0");
+      if(secondsEl) secondsEl.textContent = String(seconds).padStart(2, "0");
 
-      if (messageEl) {
-        messageEl.textContent =
-          "Aliza's birthday is December 25, " + year + " ♡";
-      }
+      if(messageEl) messageEl.textContent = "Aliza's birthday is December 25, 2026 ♡";
+      lockAll();
+    } 
+    // AGAR 12 BAJ GAYE - UNLOCK KAR DO
+    else {
+      if(daysEl) daysEl.textContent = "0";
+      if(hoursEl) hoursEl.textContent = "00";
+      if(minutesEl) minutesEl.textContent = "00";
+      if(secondsEl) secondsEl.textContent = "00";
+      
+      unlockAll();
+      clearInterval(timer); // countdown rok do, ab zaroorat nahi
     }
-
-    // Show the values immediately, then update every second
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
   }
 
+  updateCountdown();
+  let timer = setInterval(updateCountdown, 1000);
 
-  // =====================================
-  // OPEN THE BIRTHDAY LETTER
-  // =====================================
-
-  const letterButton = document.getElementById("open-letter");
+  // ---- Neeche wala tumhara purana Letter / Gift / Wish wala code same rahega ----
+  // Bas us me se disabled = true wali line pehle se hai, wo theek hai
 
   if (letterButton) {
     letterButton.addEventListener("click", function () {
       const letter = document.getElementById("letter-content");
       const envelope = document.getElementById("envelope");
-
-      if (letter) {
-        letter.classList.remove("hidden");
-      }
-
-      if (envelope) {
-        envelope.textContent = "💖";
-      }
-
+      if (letter) letter.classList.remove("hidden");
+      if (envelope) envelope.textContent = "💖";
       letterButton.textContent = "Letter Opened ♡";
       letterButton.disabled = true;
-
-      if (letter) {
-        letter.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
-      }
+      if (letter) letter.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   }
-
-
-  // =====================================
-  // OPEN THE SURPRISE GIFT
-  // =====================================
-
-  const giftButton = document.getElementById("gift-button");
 
   if (giftButton) {
     giftButton.addEventListener("click", function () {
       const giftMessage = document.getElementById("gift-message");
       const confetti = document.getElementById("confetti");
-
-      if (giftMessage) {
-        giftMessage.classList.remove("hidden");
-      }
-
-      if (confetti) {
-        confetti.textContent = "🎉 ✨ 🎊 💗 🎂 🎉";
-      }
-
+      if (giftMessage) giftMessage.classList.remove("hidden");
+      if (confetti) confetti.textContent = "🎉 ✨ 🎊 💗 🎂 🎉";
       giftButton.textContent = "🎉";
       giftButton.disabled = true;
-
-      if (giftMessage) {
-        giftMessage.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
-      }
+      if (giftMessage) giftMessage.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   }
-
-
-  // =====================================
-  // FINAL BIRTHDAY WISH
-  // =====================================
-
-  const wishButton = document.getElementById("wish-button");
 
   if (wishButton) {
     wishButton.addEventListener("click", function () {
       const wishMessage = document.getElementById("wish-message");
-
-      if (wishMessage) {
-        wishMessage.textContent =
-          "✨ Aliza, may all your beautiful wishes come true! 💗🎂";
-      }
-
+      if (wishMessage) wishMessage.textContent = "✨ Aliza, may all your beautiful wishes come true! 💗🎂";
       wishButton.textContent = "Wish Sent! 💖";
       wishButton.disabled = true;
     });
