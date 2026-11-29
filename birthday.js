@@ -14,37 +14,39 @@ document.addEventListener("DOMContentLoaded", function () {
   const wishButton = document.getElementById("wish-button");
 
   // FIXED DATE - 25 Dec 2026, raat 12 baje
-const target = new Date(2026, 11, 25, 0, 0, 0, 0);  // Shuru me hi sab buttons LOCK kar do
-  function lockAll(){
-    if(letterButton){
+  const target = new Date(2026, 11, 25, 0, 0, 0, 0);
+
+  // Shuru me hi sab buttons LOCK kar do
+  function lockAll() {
+    if (letterButton) {
       letterButton.disabled = true;
       letterButton.textContent = "🔒 Locked - 25 Dec tak wait karo";
     }
-    if(giftButton){
+    if (giftButton) {
       giftButton.disabled = true;
       giftButton.textContent = "🔒 Locked";
     }
-    if(wishButton){
+    if (wishButton) {
       wishButton.disabled = true;
       wishButton.textContent = "🔒 Locked";
     }
   }
 
   // Jab time aa jaye to sab UNLOCK kar do
-  function unlockAll(){
-    if(letterButton){
+  function unlockAll() {
+    if (letterButton) {
       letterButton.disabled = false;
       letterButton.textContent = "Open Letter 💌";
     }
-    if(giftButton){
+    if (giftButton) {
       giftButton.disabled = false;
       giftButton.textContent = "Open Gift 🎁";
     }
-    if(wishButton){
+    if (wishButton) {
       wishButton.disabled = false;
       wishButton.textContent = "Send Wish ✨";
     }
-    if(messageEl){
+    if (messageEl) {
       messageEl.textContent = "🎉 It's 25 December! Happy Birthday Aliza! 💖";
     }
   }
@@ -61,32 +63,31 @@ const target = new Date(2026, 11, 25, 0, 0, 0, 0);  // Shuru me hi sab buttons L
       const minutes = Math.floor((totalSeconds % 3600) / 60);
       const seconds = totalSeconds % 60;
 
-      if(daysEl) daysEl.textContent = String(days);
-      if(hoursEl) hoursEl.textContent = String(hours).padStart(2, "0");
-      if(minutesEl) minutesEl.textContent = String(minutes).padStart(2, "0");
-      if(secondsEl) secondsEl.textContent = String(seconds).padStart(2, "0");
+      if (daysEl) daysEl.textContent = String(days);
+      if (hoursEl) hoursEl.textContent = String(hours).padStart(2, "0");
+      if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, "0");
+      if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, "0");
 
-      if(messageEl) messageEl.textContent = "Aliza's birthday is December 25, 2026 ♡";
+      if (messageEl) messageEl.textContent = "Aliza's birthday is December 25, 2026 ♡";
       lockAll();
-    } 
+    }
     // AGAR 12 BAJ GAYE - UNLOCK KAR DO
     else {
-      if(daysEl) daysEl.textContent = "0";
-      if(hoursEl) hoursEl.textContent = "00";
-      if(minutesEl) minutesEl.textContent = "00";
-      if(secondsEl) secondsEl.textContent = "00";
-      
+      if (daysEl) daysEl.textContent = "0";
+      if (hoursEl) hoursEl.textContent = "00";
+      if (minutesEl) minutesEl.textContent = "00";
+      if (secondsEl) secondsEl.textContent = "00";
+
       unlockAll();
       clearInterval(timer); // countdown rok do, ab zaroorat nahi
     }
   }
 
-  updateCountdown();
+  // FIX: Pehle timer banao, phir update chalao
   let timer = setInterval(updateCountdown, 1000);
+  updateCountdown();
 
-  // ---- Neeche wala tumhara purana Letter / Gift / Wish wala code same rahega ----
-  // Bas us me se disabled = true wali line pehle se hai, wo theek hai
-
+  // ---- Letter ----
   if (letterButton) {
     letterButton.addEventListener("click", function () {
       const letter = document.getElementById("letter-content");
@@ -99,6 +100,7 @@ const target = new Date(2026, 11, 25, 0, 0, 0, 0);  // Shuru me hi sab buttons L
     });
   }
 
+  // ---- Gift ----
   if (giftButton) {
     giftButton.addEventListener("click", function () {
       const giftMessage = document.getElementById("gift-message");
@@ -111,6 +113,7 @@ const target = new Date(2026, 11, 25, 0, 0, 0, 0);  // Shuru me hi sab buttons L
     });
   }
 
+  // ---- Wish ----
   if (wishButton) {
     wishButton.addEventListener("click", function () {
       const wishMessage = document.getElementById("wish-message");
