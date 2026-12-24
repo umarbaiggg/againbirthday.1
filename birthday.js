@@ -49,6 +49,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (messageEl) {
       messageEl.textContent = "🎉 It's 25 December! Happy Birthday Aliza! 💖";
     }
+        if (window.location.pathname.includes("countdown.html")) {
+      window.location.replace("index.html");
+    }
   }
 
   function updateCountdown() {
